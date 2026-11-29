@@ -18,7 +18,7 @@ Definir la paleta de colores única de GePro, con un modo claro y un modo oscuro
 - Modo por defecto según el sistema operativo (`prefers-color-scheme`), con alternancia manual desde la cabecera y persistencia de la elección entre sesiones.
 - Estados del botón primario y contorno de foco de teclado con los tokens.
 - Test automatizado que recalcula el contraste de los pares de tokens (sección 7).
-- Adaptación de la librería de componentes, si se confirma una, para que use los tokens (ver pregunta 4).
+- Configuración de PrimeNG (librería de componentes elegida) para que sus grillas, inputs y botones usen los tokens en ambos modos. Incluye agregar la dependencia, que hoy no está en `GePro/package.json`.
 
 **Fuera**
 - Tipografía, espaciados, radios y sombras (otra spec de design tokens).
@@ -78,9 +78,9 @@ Los componentes solo consumen estos tokens. El valor cambia según el modo.
 | `accent-text` | Links, texto de acento, ítem activo | `#c2410c` | `#ff8a55` |
 | `focus-ring` | Contorno de foco de teclado | `#c2410c` | `#ff8a55` |
 
-### 5.1 Colores de estado (propuesta, ver pregunta 1)
+### 5.1 Colores de estado (aprobados, decisión D-01)
 
-Un tablero necesita éxito, advertencia, error e información. No venían en el pedido, así que se proponen tonos apagados acordes al estilo utilitario.
+Un tablero necesita éxito, advertencia, error e información. No venían en el pedido, así que se aprobaron tonos apagados acordes al estilo utilitario.
 
 | Token | Claro | Oscuro |
 |---|---|---|
@@ -98,7 +98,7 @@ Un tablero necesita éxito, advertencia, error e información. No venían en el 
 - **RN-05**: `border-subtle` (`#c9cdd1`) es decorativo. Los controles interactivos usan `border-strong`, que sí alcanza 3:1.
 - **RN-06**: El color nunca es el único indicador de estado: va acompañado de ícono o texto.
 - **RN-07**: Ningún componente usa HEX literales. Solo tokens.
-- **RN-08**: El modo por defecto es el del sistema operativo (`prefers-color-scheme`). El usuario puede forzar claro u oscuro y la elección se recuerda entre sesiones.
+- **RN-08**: El modo por defecto es el del sistema operativo (`prefers-color-scheme`). El usuario puede forzar claro u oscuro con un botón que alterna entre los dos modos, y la elección se recuerda entre sesiones. No hay opción para volver al modo del sistema una vez elegido un modo (decisión D-05).
 
 ## 7. Contrastes verificados (WCAG 2.1)
 
@@ -129,7 +129,7 @@ No aplica. Sin cambios de backend, esquema ni migración.
 
 ## 9. Pantallas (Angular)
 
-- **Cabecera**: incluye un control para alternar entre modo claro y modo oscuro (y volver al modo del sistema, ver pregunta 5). Usa `bg-sidebar` y `text-on-sidebar`.
+- **Cabecera**: incluye un botón que alterna entre modo claro y modo oscuro. Usa `bg-sidebar` y `text-on-sidebar`.
 - **Barra lateral**: `bg-sidebar`, ítems inactivos con `text-on-sidebar-muted`, ítem activo con `accent-text`.
 - **Botón primario**: `accent` de fondo, `text-on-accent` de texto; `accent-hover` y `accent-pressed` en esos estados.
 - **Botón secundario**: borde `border-strong`, texto `text-primary`.
@@ -147,15 +147,19 @@ Cada criterio se convierte en al menos un test.
 - [ ] **CA-05**: Dado un botón primario, cuando está en reposo, en hover y presionado, entonces usa `accent`, `accent-hover` y `accent-pressed` de fondo y `text-on-accent` de texto.
 - [ ] **CA-06**: Dado cualquier elemento enfocable, cuando se navega con teclado, entonces muestra un contorno visible con `focus-ring`.
 - [ ] **CA-07**: Dados los pares de tokens de la sección 7, cuando corre el test de contraste, entonces recalcula cada ratio, cumple el mínimo indicado (4.5:1 texto, 3:1 componentes de UI) y falla si alguno baja del mínimo.
-- [ ] **CA-08**: Dada una librería de componentes confirmada (ver pregunta 4), cuando se muestran sus grillas, inputs y botones en ambos modos, entonces toman los colores de los tokens y no los del tema por defecto.
+- [ ] **CA-08**: Dado PrimeNG configurado, cuando se muestran sus grillas, inputs y botones en ambos modos, entonces toman los colores de los tokens y no los del tema por defecto de la librería.
 
 ## 11. Preguntas abiertas
 
-1. **Colores de estado (5.1)**: ¿se aprueban los propuestos o hay colores corporativos para éxito, advertencia y error?
-2. **Superficie blanca**: se agregó `#ffffff` para tarjetas sobre el fondo `#f2f3f4`. ¿Se prefieren tarjetas `#f2f3f4` sobre fondo blanco?
-3. **Barra lateral oscura en modo claro**: se propone `#2b2f33`. ¿O se la quiere clara (`#ffffff` con borde `border-subtle`)?
-4. **Librería de UI**: ¿se confirma Syncfusion? Hoy `GePro/package.json` no la incluye. Define cómo se cumple CA-08 (tema personalizado o variables CSS). Si no hay librería, CA-08 queda sin efecto.
-5. **Alternancia**: RN-08 permite forzar claro u oscuro. ¿El control es un botón que alterna entre dos modos, o un selector de tres opciones (sistema / claro / oscuro) que permita volver al modo del sistema?
+- **Q-01**: Versión de PrimeNG compatible con Angular 19 y forma de enlazar su tema a los tokens (preset propio o variables CSS). Se decide al implementar la tarea de PrimeNG, verificando la documentación vigente de la librería.
+
+Decisiones tomadas (2026-11-29):
+
+- **D-01**: Se aprueban los colores de estado propuestos (5.1).
+- **D-02**: Tarjetas blancas (`#ffffff`) sobre el fondo Nube (`#f2f3f4`).
+- **D-03**: Barra lateral oscura (`#2b2f33`) también en modo claro.
+- **D-04**: Librería de componentes: PrimeNG (no Syncfusion).
+- **D-05**: El control de modo es un botón de dos estados (claro / oscuro).
 
 ## Anexo A. Referencia de implementación (CSS)
 
