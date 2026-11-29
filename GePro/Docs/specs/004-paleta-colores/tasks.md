@@ -10,7 +10,7 @@
 | 2 | Estructura base de la UI (cabecera, barra lateral, contenido) en lugar de la plantilla de Angular, con botón primario, botón secundario y foco de teclado con tokens | CA-05, CA-06 | Angular | ☑ |
 | 3 | Modo claro/oscuro: `ThemeService` (modo del sistema por defecto, botón de dos estados en la cabecera y persistencia) | CA-03, CA-04 | Angular | ☑ |
 | 4 | Guarda contra colores literales: script que falla si hay HEX, RGB o HSL fuera del archivo de tokens, enlazado a `npm test` | CA-02 | Angular | ☑ |
-| 5 | PrimeNG: dependencia y tema enlazado a los tokens en ambos modos | CA-08 | Angular | ☐ |
+| 5 | PrimeNG: dependencia y tema enlazado a los tokens en ambos modos | CA-08 | Angular | ☑ |
 | 6 | Documentación (`angular.md`, `CLAUDE.md`) y cierre | todos | Docs | ☐ |
 
 ## Notas por tarea
