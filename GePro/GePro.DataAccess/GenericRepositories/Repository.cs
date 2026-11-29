@@ -3,7 +3,7 @@ using GePro.DataAccess.Extensions;
 using GePro.Model.Base;
 using Microsoft.EntityFrameworkCore;
 
-namespace GePro.DataAccess.Repositories
+namespace GePro.DataAccess.GenericRepositories
 {
     public class Repository<TEntity>(DbModelContext context) : IRepository<TEntity> where TEntity : BaseEntity
     {

@@ -9,6 +9,7 @@ GePro.API/
   Program.cs                      # composición: Serilog, OpenAPI, DI, JWT, pipeline
   Controllers/                    # Address, Authentication, Customer, Gender
   Contracts/AuthContracts.cs      # SigninRequest, AuthTokenResponse
+  Validators/                     # <Request>Validator (FluentValidation) y ValidationFilter
   Extensions/AuthenticationExtensions.cs   # AddJwtAuthentication()
   Middleware/DomainExceptionHandler.cs     # IExceptionHandler -> ProblemDetails
   Security/                       # JwtTokenConfig, JwtTokenService, HttpCurrentUser, BearerSecurityTransformer
@@ -22,6 +23,7 @@ GePro.API/
 - **Controllers finos**: `[ApiController]`, ruta `api/[controller]` (`AddressController` usa `api` con rutas `provinces`, `provinces/{id}/cities`, `cities/{id}/neighborhoods`). Cada acción: recibir, llamar al servicio, devolver. Nada de `if` de negocio ni acceso a repositorios.
 - Códigos explícitos con `[ProducesResponseType]` (`ProducesResponseType<T>`); errores como `ProblemDetails`.
 - **Errores**: `DomainExceptionHandler` (`IExceptionHandler`, registrado con `AddExceptionHandler` y `UseExceptionHandler()`) traduce `NotFoundException` → 404 y `UnauthorizedException` → 401. Cualquier otra excepción sigue al 500 genérico. Los controllers no usan `try/catch`.
+- **Validación de requests**: un validador por request de `Contracts/`, `<Request>Validator : AbstractValidator<Request>` en `Validators/`, reglas en el constructor (un paso por línea, mensajes en español). Se registran con `AddValidatorsFromAssemblyContaining<...>()` y los ejecuta `ValidationFilter` (`IAsyncActionFilter` global, en `AddControllers`). Si hay errores responde 400 `ValidationProblemDetails` sin llamar a la acción; los errores de enlace (JSON mal formado) los sigue resolviendo `[ApiController]`. No usar atributos `[Required]` en los requests ni `FluentValidation.AspNetCore`. Los controllers declaran `ProducesResponseType<ValidationProblemDetails>(400)`. Los validadores no acceden a datos.
 - **Auth**: JWT Bearer. `[Authorize]` en los controllers, `[AllowAnonymous]` solo en `AuthenticationController`. `AddJwtAuthentication()` valida al arrancar `JwtTokenConfig` (`Secret` ≥ 32 caracteres, `Issuer`, `Audience`) y registra `ICurrentUser` (`HttpCurrentUser`) y `IJwtTokenService`.
 - **DTOs en la frontera**: los controllers devuelven DTOs de `GePro.Model.DTO` o contratos de `Contracts/`. El mapeo entidad → DTO ocurre en `Business` (AutoMapper); `API` no referencia AutoMapper.
 - **DI**: `AddDataAccess(connectionString)`, `AddBusiness()` y `AddJwtAuthentication()` se llaman desde `Program.cs`. `API` referencia `DataAccess` solo para eso y para `ICurrentUser`.
@@ -51,7 +53,7 @@ public class CustomerController(ICustomerService customerService) : ControllerBa
 
 ## Tests
 
-- `GePro.API.Tests` (xUnit + `Microsoft.AspNetCore.Mvc.Testing`). Se levanta la app con `WebApplicationFactory<Program>` y `UseSetting` para `ConnectionStrings:DefaultConnection` y `JwtTokenConfig:Secret` ficticios. Cubren auth (401 sin token), Swagger y el documento OpenAPI.
+- `GePro.API.Tests` (xUnit + `Microsoft.AspNetCore.Mvc.Testing`). Se levanta la app con `WebApplicationFactory<Program>` y `UseSetting` para `ConnectionStrings:DefaultConnection` y `JwtTokenConfig:Secret` ficticios. Cubren auth (401 sin token), Swagger, el documento OpenAPI y la validación (`Validators/`: unitarios con `TestValidate` y de integración).
 - `Program` es `public partial class` para poder usarlo en los tests.
 
 ## Errores típicos

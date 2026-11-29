@@ -1,3 +1,4 @@
+using GePro.DataAccess.GenericRepositories;
 using GePro.DataAccess.Repositories;
 using GePro.Model.Base;
 using GePro.Model.Model;

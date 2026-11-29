@@ -13,7 +13,7 @@ namespace GePro.API.Controllers
     {
         [HttpPost("Authenticate")]
         [ProducesResponseType<AuthTokenResponse>(StatusCodes.Status200OK)]
-        [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<AuthTokenResponse>> Authenticate(SigninRequest request, CancellationToken ct)
         {
