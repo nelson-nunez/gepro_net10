@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using GePro.Model.Base;
 
-namespace GePro.DataAccess.Repositories
+namespace GePro.DataAccess.GenericRepositories
 {
     /// <summary>
     /// Repositorio genérico. No expone IQueryable: las consultas específicas
