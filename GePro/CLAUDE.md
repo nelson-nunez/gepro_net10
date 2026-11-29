@@ -86,7 +86,7 @@ Configuración local: la API necesita `ConnectionStrings:DefaultConnection` y `J
 - **Backend**: async/await con `CancellationToken`, DTOs en la frontera de la API (AutoMapper 14 en `GePro.Business/Mapping`, un `<Entidad>Profile` por entidad; `API` no referencia AutoMapper), sin exponer entidades. Requests validados con FluentValidation (`<Request>Validator` en `GePro.API/Validators` + `ValidationFilter` global → 400 `ValidationProblemDetails`; sin `[Required]`). Errores de negocio como excepciones de `Model/Exceptions` → `ProblemDetails`. Logging con Serilog, sin datos sensibles.
 - **Datos**: acceso solo vía repositorios + Unit of Work. Borrado lógico (`ISoftDelete`) y auditoría en `UnitOfWork`. Cambios de esquema = migración EF Core.
 - **Tests**: xUnit; un test por criterio de aceptación. Nombres `Metodo_Escenario_Resultado`. Sin librería de mocks: dobles escritos a mano en `Business.Tests`, `WebApplicationFactory<Program>` en `API.Tests`.
-- **Frontend**: módulos por feature (`NgModule`), servicios para HTTP, sin lógica de negocio en componentes.
+- **Frontend**: módulos por feature (`NgModule`), servicios para HTTP, sin lógica de negocio en componentes. Colores solo con tokens de `src/styles/tokens.css` (sin HEX/RGB/HSL en componentes; lo verifica `npm test`), modo claro/oscuro con `ThemeService`, componentes con PrimeNG (ver `angular.md`).
 - **Git** (lo gestiona `/commit-sdd`): una rama por spec, `feature/NNN-nombre`; commits pequeños, uno por tarea de `tasks.md`, formato `tipo(NNN): descripción`. Spec nueva → rama + commit + push. Código → push solo con build/tests en verde y aprobación del desarrollador. Nunca implementar en `main`.
 
 ## Documentos de referencia
