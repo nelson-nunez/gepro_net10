@@ -6,7 +6,7 @@
 | # | Tarea | Criterios | Capas | Estado |
 |---|---|---|---|---|
 | 1 | _Tracer bullet_: paquete, `SigninRequestValidator` (obligatorios), `ValidationFilter` global y registro en DI; el 400 sale por el filtro | CA-01, CA-03, CA-04, CA-05, CA-06 | API, Tests | ☑ |
-| 2 | Largos máximos: `UserName` 64 y `Password` 128 | CA-02, CA-03b | API, Tests | ☐ |
+| 2 | Largos máximos: `UserName` 64 y `Password` 128 | CA-02, CA-03b | API, Tests | ☑ |
 | 3 | Convivencia con `[ApiController]`: cuerpo `{}`, JSON mal formado y request válido llega a la acción | CA-07, CA-08, CA-09 | API, Tests | ☐ |
 | 4 | Limpieza del contrato: quitar `[Required]` y actualizar el 400 a `ValidationProblemDetails` en OpenAPI | CA-10, CA-11 | API, Tests | ☐ |
 | 5 | Documentación y cierre: `api.md`, `overview.md`, `CLAUDE.md`; build y tests completos | CA-12 | Docs | ☐ |

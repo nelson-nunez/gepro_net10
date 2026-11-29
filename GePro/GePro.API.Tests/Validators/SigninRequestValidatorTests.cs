@@ -57,6 +57,48 @@ public class SigninRequestValidatorTests
     }
 
     [Fact]
+    public void Validate_UserNameDe65Caracteres_FallaEnUserName()
+    {
+        var request = new SigninRequest { UserName = new string('a', 65), Password = "clave" };
+
+        var result = validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(r => r.UserName)
+            .WithErrorMessage("El usuario no puede superar los 64 caracteres.");
+    }
+
+    [Fact]
+    public void Validate_UserNameDe64Caracteres_EsValido()
+    {
+        var request = new SigninRequest { UserName = new string('a', 64), Password = "clave" };
+
+        var result = validator.TestValidate(request);
+
+        result.ShouldNotHaveValidationErrorFor(r => r.UserName);
+    }
+
+    [Fact]
+    public void Validate_PasswordDe129Caracteres_FallaEnPassword()
+    {
+        var request = new SigninRequest { UserName = "admin", Password = new string('a', 129) };
+
+        var result = validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(r => r.Password)
+            .WithErrorMessage("La contraseña no puede superar los 128 caracteres.");
+    }
+
+    [Fact]
+    public void Validate_PasswordDe128Caracteres_EsValida()
+    {
+        var request = new SigninRequest { UserName = "admin", Password = new string('a', 128) };
+
+        var result = validator.TestValidate(request);
+
+        result.ShouldNotHaveValidationErrorFor(r => r.Password);
+    }
+
+    [Fact]
     public void Validate_RequestValido_NoTieneErrores()
     {
         var request = new SigninRequest { UserName = "admin", Password = "clave" };
