@@ -3,6 +3,7 @@ using GePro.Business.Security;
 using GePro.Business.Services;
 using GePro.Business.Tests.Mapping;
 using GePro.DataAccess;
+using GePro.DataAccess.GenericRepositories;
 using GePro.DataAccess.Repositories;
 using GePro.Model.Base;
 using GePro.Model.Exceptions;
