@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/Docs/adr/">
     <File Path="Docs/adr/0001-arquitectura-en-capas.md" />
+    <File Path="Docs/adr/0002-tokens-de-color-y-primeng.md" />
   </Folder>
   <Folder Name="/Docs/architecture/">
     <File Path="Docs/architecture/angular.md" />
@@ -25,6 +26,10 @@
   <Folder Name="/Docs/specs/003-fluentvalidation/">
     <File Path="Docs/specs/003-fluentvalidation/spec.md" />
     <File Path="Docs/specs/003-fluentvalidation/tasks.md" />
+  </Folder>
+  <Folder Name="/Docs/specs/004-paleta-colores/">
+    <File Path="Docs/specs/004-paleta-colores/spec.md" />
+    <File Path="Docs/specs/004-paleta-colores/tasks.md" />
   </Folder>
   <Folder Name="/Docs/specs/_template/">
     <File Path="Docs/specs/_template/spec.md" />
