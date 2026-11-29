@@ -1,6 +1,6 @@
 # 004 — Paleta de colores (modo claro y oscuro)
 
-- **Estado**: Aprobada
+- **Estado**: Implementada
 - **Aprobación**: explícita del usuario (2026-11-29), con las decisiones D-01 a D-05 de la sección 11
 - **Fecha**: 2026-11-29
 - **Capas afectadas**: Angular
@@ -141,18 +141,18 @@ No aplica. Sin cambios de backend, esquema ni migración.
 
 Cada criterio se convierte en al menos un test.
 
-- [ ] **CA-01**: Dado el frontend, cuando se inspeccionan los estilos, entonces existe un único archivo de tokens con todos los tokens de las secciones 5 y 5.1 para ambos modos, con los valores exactos de esta spec.
-- [ ] **CA-02**: Dados los archivos de estilos y las plantillas de los componentes, cuando se buscan colores HEX, RGB o HSL literales, entonces no aparece ninguno fuera del archivo de tokens.
-- [ ] **CA-03**: Dado el sistema en modo oscuro y sin preferencia guardada, cuando se carga la aplicación, entonces se muestra en modo oscuro; con el sistema en claro, se muestra en claro.
-- [ ] **CA-04**: Dado un usuario en la aplicación, cuando alterna el modo desde la cabecera y recarga la página, entonces se mantiene el modo elegido.
-- [ ] **CA-05**: Dado un botón primario, cuando está en reposo, en hover y presionado, entonces usa `accent`, `accent-hover` y `accent-pressed` de fondo y `text-on-accent` de texto.
-- [ ] **CA-06**: Dado cualquier elemento enfocable, cuando se navega con teclado, entonces muestra un contorno visible con `focus-ring`.
-- [ ] **CA-07**: Dados los pares de tokens de la sección 7, cuando corre el test de contraste, entonces recalcula cada ratio, cumple el mínimo indicado (4.5:1 texto, 3:1 componentes de UI) y falla si alguno baja del mínimo.
-- [ ] **CA-08**: Dado PrimeNG configurado, cuando se muestran sus grillas, inputs y botones en ambos modos, entonces toman los colores de los tokens y no los del tema por defecto de la librería.
+- [x] **CA-01**: Dado el frontend, cuando se inspeccionan los estilos, entonces existe un único archivo de tokens con todos los tokens de las secciones 5 y 5.1 para ambos modos, con los valores exactos de esta spec.
+- [x] **CA-02**: Dados los archivos de estilos y las plantillas de los componentes, cuando se buscan colores HEX, RGB o HSL literales, entonces no aparece ninguno fuera del archivo de tokens.
+- [x] **CA-03**: Dado el sistema en modo oscuro y sin preferencia guardada, cuando se carga la aplicación, entonces se muestra en modo oscuro; con el sistema en claro, se muestra en claro.
+- [x] **CA-04**: Dado un usuario en la aplicación, cuando alterna el modo desde la cabecera y recarga la página, entonces se mantiene el modo elegido.
+- [x] **CA-05**: Dado un botón primario, cuando está en reposo, en hover y presionado, entonces usa `accent`, `accent-hover` y `accent-pressed` de fondo y `text-on-accent` de texto.
+- [x] **CA-06**: Dado cualquier elemento enfocable, cuando se navega con teclado, entonces muestra un contorno visible con `focus-ring`.
+- [x] **CA-07**: Dados los pares de tokens de la sección 7, cuando corre el test de contraste, entonces recalcula cada ratio, cumple el mínimo indicado (4.5:1 texto, 3:1 componentes de UI) y falla si alguno baja del mínimo.
+- [x] **CA-08**: Dado PrimeNG configurado, cuando se muestran sus grillas, inputs y botones en ambos modos, entonces toman los colores de los tokens y no los del tema por defecto de la librería.
 
 ## 11. Preguntas abiertas
 
-- **Q-01**: Versión de PrimeNG compatible con Angular 19 y forma de enlazar su tema a los tokens (preset propio o variables CSS). Se decide al implementar la tarea de PrimeNG, verificando la documentación vigente de la librería.
+- **Q-01** (resuelta): PrimeNG 19.1.4 (rama estable para Angular 19) con el preset `GeProPreset`, cuyos colores son variables CSS de los tokens (ADR-0002).
 
 Decisiones tomadas (2026-11-29):
 
