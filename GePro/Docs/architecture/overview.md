@@ -48,7 +48,8 @@ GePro/src/app/features/xxx/        (ver angular.md; el frontend aún es el esque
 ## Flujo de una petición
 
 ```
-HTTP → Serilog request logging / DomainExceptionHandler → [Authorize] Controller
+HTTP → Serilog request logging / DomainExceptionHandler → [Authorize]
+     → ValidationFilter (FluentValidation; 400 si el request es inválido) → Controller
      → Service (reglas) → IUnitOfWork / IXxxRepository → DbModelContext → BD
      ← entidad → el servicio la mapea a DTO ← ProblemDetails si hay error
 ```
@@ -57,7 +58,8 @@ HTTP → Serilog request logging / DomainExceptionHandler → [Authorize] Contro
 
 | Tema | Decisión |
 |---|---|
-| **Errores** | Las reglas rotas lanzan excepciones de `Model/Exceptions`. Hoy existen `NotFoundException` (404) y `UnauthorizedException` (401); `DomainExceptionHandler` (`IExceptionHandler` en `API`) las convierte en `ProblemDetails`. Cualquier otra excepción → 500 sin detalle interno. Las demás (400, 409, 403) se agregan cuando una spec las requiera. |
+| **Errores** | Las reglas rotas lanzan excepciones de `Model/Exceptions`. Hoy existen `NotFoundException` (404) y `UnauthorizedException` (401); `DomainExceptionHandler` (`IExceptionHandler` en `API`) las convierte en `ProblemDetails`. Cualquier otra excepción → 500 sin detalle interno. El 400 de validación de entrada lo genera `ValidationFilter`, no una excepción. Las demás (409, 403) se agregan cuando una spec las requiera. |
+| **Validación de requests** | Un `<Request>Validator` (FluentValidation) por request de `GePro.API/Contracts`, en `GePro.API/Validators`. Un `ValidationFilter` global los ejecuta antes de la acción y responde 400 `ValidationProblemDetails` (`errors` por campo). Solo formato; las reglas con datos (duplicados, existencia) siguen en `Business` como excepciones. Sin `FluentValidation.AspNetCore`. |
 | **Autenticación** | JWT Bearer (`POST /api/Authentication/Authenticate`). `[Authorize]` en los controllers; `[AllowAnonymous]` solo donde la spec lo pida. El usuario actual llega a `Business` mediante una abstracción (`ICurrentUser`), nunca con `HttpContext`. |
 | **Logging** | Serilog configurado desde `appsettings` (consola + sink SQL Server). Sin contraseñas, tokens ni datos personales. Mensajes con plantilla estructurada. |
 | **Borrado y auditoría** | Borrado lógico (`ISoftDelete`) con filtro global; `UnitOfWork` rellena `Created/Updated/Deleted` y `*By` con `ICurrentUser`. |
