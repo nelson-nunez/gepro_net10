@@ -1,2 +1,3 @@
 /* Estilos globales. Los colores viven solo en tokens.css (spec 004). */
 @import './styles/tokens.css';
+@import './styles/base.css';

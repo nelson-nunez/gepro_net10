@@ -1,3 +1,5 @@
+import { readToken } from "./theme-test-helpers";
+
 type ThemeMode = 'light' | 'dark';
 
 const expectedTokens: Record<ThemeMode, Record<string, string>> = {
@@ -78,9 +80,6 @@ const contrastPairs: ContrastPair[] = [
   { foreground: '--status-info', background: '--bg-surface', minimum: MIN_TEXT_CONTRAST },
 ];
 
-function readToken(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
 
 function setMode(mode: ThemeMode): void {
   document.documentElement.setAttribute('data-theme', mode);
