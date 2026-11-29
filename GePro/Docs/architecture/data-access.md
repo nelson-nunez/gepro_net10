@@ -11,7 +11,7 @@ GePro.DataAccess/
   DependencyInjection.cs     # AddDataAccess(connectionString)
   IUnitOfWork.cs, UnitOfWork.cs
   ICurrentUser.cs            # interfaz; la implementa la API
-  Repositories/IRepository.cs, Repository.cs, SpecificRepositories.cs
+  GenericRepositories/IRepository.cs, Repository.cs; Repositories/XxxRepository.cs
   Extensions/EntityFrameworkExtension.cs, ExpressionBuilder.cs
   Migrations/                # local; hoy ignorada por Git (ver nota)
 ```
@@ -22,7 +22,7 @@ GePro.DataAccess/
 - **Configuración EF con Fluent API dentro de `OnModelCreating`** (claves, índices únicos, cascadas a `Restrict`). No hay clases `IEntityTypeConfiguration` por entidad.
 - **Borrado lógico**: toda entidad con `ISoftDelete` recibe un filtro global (`Deleted == null`) y un índice sobre `Deleted`. `IRepository.Remove` marca la entidad; `UnitOfWork.SaveChangesAsync` la convierte en `Modified` y asigna `Deleted`/`DeletedBy`.
 - **Auditoría**: `UnitOfWork.ApplyAudit()` rellena `Created/Updated/Deleted` con `TimeProvider` y los `*By` con `ICurrentUser.UserName`.
-- **Repositorios**: `IRepository<T>` genérico (`GetByIdAsync`, `FirstOrDefaultAsync`, `AnyAsync`, `ListAsync`, `GetPagedAsync`, `AddAsync`, `Remove`). Las consultas específicas van en `IXxxRepository` dentro de `Repositories/SpecificRepositories.cs`, con nombre de dominio (`ListByProvinceAsync`). Nunca exponen `IQueryable`.
+- **Repositorios**: `IRepository<T>` genérico (`GetByIdAsync`, `FirstOrDefaultAsync`, `AnyAsync`, `ListAsync`, `GetPagedAsync`, `AddAsync`, `Remove`). Las consultas específicas van en `IXxxRepository` en `Repositories/XxxRepository.cs` (un archivo por repositorio, con la interfaz y su clase), con nombre de dominio (`ListByProvinceAsync`). Nunca exponen `IQueryable`.
 - **Unit of Work**: `IUnitOfWork` expone un repositorio por entidad y `SaveChangesAsync(CancellationToken)`. Es el único sitio que persiste. Un repositorio nuevo se agrega a `IUnitOfWork` y a `UnitOfWork`.
 - Lecturas: `AsNoTracking()`. Los repositorios específicos usan `Include` explícito solo donde el servicio lo necesita.
 - Todos los métodos son `async` y reciben `CancellationToken`.
