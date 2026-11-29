@@ -66,3 +66,34 @@ describe('AppComponent barra lateral', () => {
     fixture.nativeElement.remove();
   });
 });
+
+describe('AppComponent botón de modo', () => {
+  beforeEach(async () => {
+    localStorage.removeItem('gepro-theme');
+    document.documentElement.removeAttribute('data-theme');
+    await TestBed.configureTestingModule({
+      imports: [RouterModule.forRoot([])],
+      declarations: [AppComponent],
+    }).compileComponents();
+  });
+
+  afterEach(() => {
+    localStorage.removeItem('gepro-theme');
+    document.documentElement.removeAttribute('data-theme');
+  });
+
+  it('la cabecera tiene un botón que alterna el modo y lo aplica al documento', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('header button.theme-toggle') as HTMLButtonElement;
+    const before = document.documentElement.getAttribute('data-theme');
+
+    button.click();
+    fixture.detectChanges();
+
+    const after = document.documentElement.getAttribute('data-theme');
+    expect(after === 'light' || after === 'dark').toBeTrue();
+    expect(after).not.toBe(before);
+    expect(localStorage.getItem('gepro-theme')).toBe(after!);
+  });
+});

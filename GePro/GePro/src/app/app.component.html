@@ -1,6 +1,9 @@
 <div class="app-layout">
   <header class="app-header">
     <h1>{{ title }}</h1>
+    <button type="button" class="theme-toggle" (click)="themeService.toggle()">
+      {{ themeService.mode() === 'dark' ? 'Modo claro' : 'Modo oscuro' }}
+    </button>
   </header>
 
   <nav class="app-sidebar" aria-label="Navegación principal">

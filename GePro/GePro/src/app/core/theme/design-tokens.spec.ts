@@ -129,3 +129,35 @@ describe('Tokens de diseño', () => {
     });
   });
 });
+
+describe('Modo oscuro del sistema (prefers-color-scheme)', () => {
+  function findSystemDarkRule(): CSSStyleRule | null {
+    for (const sheet of Array.from(document.styleSheets)) {
+      for (const rule of Array.from(sheet.cssRules)) {
+        if (rule instanceof CSSMediaRule && rule.conditionText.includes('prefers-color-scheme: dark')) {
+          for (const innerRule of Array.from(rule.cssRules)) {
+            if (innerRule instanceof CSSStyleRule && innerRule.selectorText.includes('data-theme')) {
+              return innerRule;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  it('existe una regla que aplica los tokens oscuros salvo que el usuario fuerce el claro', () => {
+    const rule = findSystemDarkRule();
+
+    expect(rule).not.toBeNull();
+    expect(rule!.selectorText).toContain(':not([data-theme="light"])');
+  });
+
+  Object.entries(expectedTokens.dark).forEach(([name, value]) => {
+    it(`la regla del sistema define ${name} igual que el modo oscuro`, () => {
+      const rule = findSystemDarkRule();
+
+      expect(rule!.style.getPropertyValue(name).trim()).toBe(value);
+    });
+  });
+});
