@@ -6,7 +6,8 @@
     "start": "ng serve --host=127.0.0.1",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test:colors": "node --test scripts/check-colors.test.mjs && node scripts/check-colors.mjs",
+    "test": "npm run test:colors && ng test"
   },
   "private": true,
   "dependencies": {
