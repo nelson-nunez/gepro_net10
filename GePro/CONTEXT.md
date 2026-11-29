@@ -2,11 +2,19 @@
 
 > Glosario vivo. Cada término que aparezca en código, specs o UI debe estar aquí.
 > Se actualiza con `/grill-with-docs`. Si un término cambia, se cambia en todo el código.
-> Carga inicial (2026-11-29) hecha a partir de las entidades de `GePro.Model`. Lo marcado **(confirmar)** no sale del código y debe validarlo el usuario.
+> Carga inicial (2026-11-29) hecha a partir de las entidades de `GePro.Model` y del propósito indicado por el usuario. Lo marcado **(confirmar)** no sale del código y debe validarlo el usuario.
 
 ## Propósito del sistema
 
-**(confirmar)** Ningún documento ni el código declara qué problema resuelve GePro ni para quién. Hoy el sistema gestiona clientes y empleados (con sus datos personales y domicilio), el acceso de usuarios por rol y los catálogos de género y de ubicación geográfica.
+GePro (gestión de productos) es un sistema para gestionar un negocio de venta similar a una ferretería. Cubre:
+
+- **Personal**: gestión de empleados, horas trabajadas y horas extras.
+- **Stock**: gestión del inventario de productos.
+- **Ventas**: venta de productos a clientes.
+
+Hoy el código solo implementa la base: clientes y empleados (con sus datos personales y domicilio), el acceso de usuarios por rol y los catálogos de género y de ubicación geográfica. Horas, stock, productos y ventas todavía no existen en el código.
+
+> Las entidades de este glosario son una **referencia inicial** y van a cambiar (por ejemplo, Cliente recibirá más propiedades). Cuando cambien, se actualiza este documento y el código a la vez.
 
 ## Actores
 
@@ -20,7 +28,7 @@
 | Término | Definición | Notas / invariantes |
 |---|---|---|
 | Persona (`Person`) | Datos personales de un individuo: nombre, apellido, DNI, fecha de nacimiento, teléfono, email, Género y Domicilio. | Tanto Cliente como Empleado tienen una Persona. `Age` (edad) se calcula desde la fecha de nacimiento; no se guarda. |
-| Cliente (`Customer`) | Persona registrada como cliente **(confirmar el significado de negocio)**. Tiene código interno, razón social opcional, CUIT opcional y notas. | El código es único. La razón social se usa si el cliente es una empresa. |
+| Cliente (`Customer`) | Persona a la que el negocio le vende productos. Hoy tiene código interno, razón social opcional, CUIT opcional y notas. | El código es único. La razón social se usa si el cliente es una empresa. |
 | Empleado (`Employee`) | Persona que trabaja en la organización. Tiene legajo, CUIL opcional, puesto, departamento opcional, fecha de ingreso y fecha de egreso. | El legajo es único. Sin fecha de egreso, el empleado está activo. Puede tener un Usuario (`AppUserId` opcional). |
 | Género (`Gender`) | Catálogo de géneros de una Persona. Valores fijos: 1 Masculino, 2 Femenino, 3 Otro. | Los ids 1, 2 y 3 están fijos en código (`Gender.Male`, `Female`, `Other`). |
 | Domicilio (`Address`) | Dirección de una Persona: Provincia, Ciudad, Barrio opcional, nombre de barrio libre opcional y calle y número. | El barrio puede venir del catálogo (`Neighborhood`) o escrito a mano (`NeighborhoodName`). |
