@@ -1,6 +1,7 @@
 # 004 — Paleta de colores (modo claro y oscuro)
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
+- **Aprobación**: explícita del usuario (2026-11-29), con las decisiones D-01 a D-05 de la sección 11
 - **Fecha**: 2026-11-29
 - **Capas afectadas**: Angular
 
