@@ -24,6 +24,7 @@
   </Folder>
   <Folder Name="/Docs/specs/003-fluentvalidation/">
     <File Path="Docs/specs/003-fluentvalidation/spec.md" />
+    <File Path="Docs/specs/003-fluentvalidation/tasks.md" />
   </Folder>
   <Folder Name="/Docs/specs/_template/">
     <File Path="Docs/specs/_template/spec.md" />
