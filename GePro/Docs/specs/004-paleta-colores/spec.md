@@ -76,7 +76,7 @@ Los componentes solo consumen estos tokens. El valor cambia según el modo.
 | `accent-hover` | CTA en hover | `#ff8650` | `#ff9361` |
 | `accent-pressed` | CTA presionado | `#e85a1c` | `#ff6a2a` |
 | `text-on-accent` | Texto e íconos sobre el CTA | `#16181b` | `#16181b` |
-| `accent-text` | Links, texto de acento, ítem activo | `#c2410c` | `#ff8a55` |
+| `accent-text` | Links y texto de acento sobre fondos de contenido (no sobre `bg-sidebar`) | `#c2410c` | `#ff8a55` |
 | `focus-ring` | Contorno de foco de teclado | `#c2410c` | `#ff8a55` |
 
 ### 5.1 Colores de estado (aprobados, decisión D-01)
@@ -122,7 +122,7 @@ Mínimos: 4.5:1 texto normal (AA), 3:1 texto grande y componentes de UI. Los rat
 | `border-strong` sobre `bg-surface` | 3.19 | 3.24 | Pasa 3:1 (UI) |
 | `status-*` sobre `bg-surface` | 5.00 a 6.57 | 5.68 a 8.89 | AA |
 
-Combinaciones que **no** pasan y quedan prohibidas: blanco sobre `#ff6a2a` (2.86), `#ff6a2a` como texto sobre fondo claro, `#8a9197` como texto sobre `#f2f3f4` (2.87).
+Combinaciones que **no** pasan y quedan prohibidas: `accent-text` sobre `bg-sidebar` en modo claro (2.60), blanco sobre `#ff6a2a` (2.86), `#ff6a2a` como texto sobre fondo claro, `#8a9197` como texto sobre `#f2f3f4` (2.87).
 
 ## 8. Contrato de API, modelo de datos y reglas de validación
 
@@ -131,7 +131,7 @@ No aplica. Sin cambios de backend, esquema ni migración.
 ## 9. Pantallas (Angular)
 
 - **Cabecera**: incluye un botón que alterna entre modo claro y modo oscuro. Usa `bg-sidebar` y `text-on-sidebar`.
-- **Barra lateral**: `bg-sidebar`, ítems inactivos con `text-on-sidebar-muted`, ítem activo con `accent-text`.
+- **Barra lateral**: `bg-sidebar`, ítems inactivos con `text-on-sidebar-muted`, ítem activo con `text-on-sidebar` en negrita y `aria-current="page"`. No usa `accent-text`: sobre `bg-sidebar` en modo claro da 2.60:1 y no pasa WCAG (corrección del 2026-11-29 al implementar).
 - **Botón primario**: `accent` de fondo, `text-on-accent` de texto; `accent-hover` y `accent-pressed` en esos estados.
 - **Botón secundario**: borde `border-strong`, texto `text-primary`.
 - **Foco de teclado**: contorno con `focus-ring` en todo elemento enfocable.
