@@ -13,8 +13,13 @@ builder.Host.UseSerilog((context, logger) => logger
     .ReadFrom.Configuration(context.Configuration)
     .WriteTo.Console());
 
+// Filtro global: valida cada request con su validador antes de ejecutar la acción (400 si es inválido).
 builder.Services.AddControllers(options => options.Filters.Add<ValidationFilter>());
+
+// Registra en DI todos los validadores de GePro.API; el tipo indicado solo ubica el ensamblado a escanear.
+// Sin este registro el filtro no encuentra validadores y deja pasar los requests sin validar.
 builder.Services.AddValidatorsFromAssemblyContaining<SigninRequestValidator>();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecurityTransformer>());
 
