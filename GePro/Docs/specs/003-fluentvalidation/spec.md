@@ -1,6 +1,6 @@
 # 003 — Validación de requests con FluentValidation
 
-- **Estado**: Aprobada
+- **Estado**: Implementada
 - **Aprobación**: explícita del usuario (2026-11-27), con las decisiones D-01 a D-05 de la sección 14
 - **Fecha**: 2026-11-27
 - **Capas afectadas**: API / Tests
@@ -147,19 +147,19 @@ No aplica (sin cambios de esquema, sin migración ni Angular).
 
 Cada criterio se convierte en al menos un test.
 
-- [ ] **CA-01**: Dado un `SigninRequest` con `UserName` nulo, vacío o solo espacios, cuando se valida, entonces falla en `UserName` con `El usuario es obligatorio.`.
-- [ ] **CA-02**: Dado un `SigninRequest` con `UserName` de más de 64 caracteres, cuando se valida, entonces falla en `UserName` con el mensaje de largo máximo; con exactamente 64 caracteres es válido.
-- [ ] **CA-03**: Dado un `SigninRequest` con `Password` nula, vacía o solo espacios, cuando se valida, entonces falla en `Password` con `La contraseña es obligatoria.`.
-- [ ] **CA-03b**: Dado un `SigninRequest` con `Password` de más de 128 caracteres, cuando se valida, entonces falla en `Password` con el mensaje de largo máximo; con exactamente 128 caracteres es válido.
-- [ ] **CA-04**: Dado un `SigninRequest` con usuario y contraseña válidos, cuando se valida, entonces no hay errores.
-- [ ] **CA-05**: Dado el contenedor de DI de la API, cuando se resuelve `IValidator<SigninRequest>`, entonces devuelve `SigninRequestValidator`.
-- [ ] **CA-06**: Dado `POST /api/Authentication/Authenticate` con usuario vacío y contraseña vacía, cuando se envía, entonces responde 400 `application/problem+json` con `status: 400` y `errors` que contiene `UserName` y `Password`.
-- [ ] **CA-07**: Dado `POST /api/Authentication/Authenticate` con cuerpo `{}`, cuando se envía, entonces responde 400 (comportamiento existente) y la acción no se ejecuta.
-- [ ] **CA-08**: Dado `POST /api/Authentication/Authenticate` con un request válido, cuando se envía, entonces el filtro no devuelve 400 y la petición llega a la acción (con `IAuthenticationService` sustituido por un doble en el test).
-- [ ] **CA-09**: Dado `POST /api/Authentication/Authenticate` con JSON mal formado, cuando se envía, entonces responde 400 por el filtro automático de `[ApiController]`, sin error 500.
-- [ ] **CA-10**: Dado el código fuente, entonces `SigninRequest` ya no tiene atributos `[Required]` y el proyecto no referencia `FluentValidation.AspNetCore`.
-- [ ] **CA-11**: Dado el documento `/openapi/v1.json`, entonces la respuesta 400 de `Authenticate` usa el esquema `ValidationProblemDetails`.
-- [ ] **CA-12**: Dados los tests existentes, cuando se ejecuta `dotnet test GePro.slnx`, entonces todos pasan.
+- [x] **CA-01**: Dado un `SigninRequest` con `UserName` nulo, vacío o solo espacios, cuando se valida, entonces falla en `UserName` con `El usuario es obligatorio.`.
+- [x] **CA-02**: Dado un `SigninRequest` con `UserName` de más de 64 caracteres, cuando se valida, entonces falla en `UserName` con el mensaje de largo máximo; con exactamente 64 caracteres es válido.
+- [x] **CA-03**: Dado un `SigninRequest` con `Password` nula, vacía o solo espacios, cuando se valida, entonces falla en `Password` con `La contraseña es obligatoria.`.
+- [x] **CA-03b**: Dado un `SigninRequest` con `Password` de más de 128 caracteres, cuando se valida, entonces falla en `Password` con el mensaje de largo máximo; con exactamente 128 caracteres es válido.
+- [x] **CA-04**: Dado un `SigninRequest` con usuario y contraseña válidos, cuando se valida, entonces no hay errores.
+- [x] **CA-05**: Dado el contenedor de DI de la API, cuando se resuelve `IValidator<SigninRequest>`, entonces devuelve `SigninRequestValidator`.
+- [x] **CA-06**: Dado `POST /api/Authentication/Authenticate` con usuario vacío y contraseña vacía, cuando se envía, entonces responde 400 `application/problem+json` con `status: 400` y `errors` que contiene `UserName` y `Password`.
+- [x] **CA-07**: Dado `POST /api/Authentication/Authenticate` con cuerpo `{}`, cuando se envía, entonces responde 400 (comportamiento existente) y la acción no se ejecuta.
+- [x] **CA-08**: Dado `POST /api/Authentication/Authenticate` con un request válido, cuando se envía, entonces el filtro no devuelve 400 y la petición llega a la acción (con `IAuthenticationService` sustituido por un doble en el test).
+- [x] **CA-09**: Dado `POST /api/Authentication/Authenticate` con JSON mal formado, cuando se envía, entonces responde 400 por el filtro automático de `[ApiController]`, sin error 500.
+- [x] **CA-10**: Dado el código fuente, entonces `SigninRequest` ya no tiene atributos `[Required]` y el proyecto no referencia `FluentValidation.AspNetCore`.
+- [x] **CA-11**: Dado el documento `/openapi/v1.json`, entonces la respuesta 400 de `Authenticate` usa el esquema `ValidationProblemDetails`.
+- [x] **CA-12**: Dados los tests existentes, cuando se ejecuta `dotnet test GePro.slnx`, entonces todos pasan.
 
 ## 14. Decisiones y preguntas abiertas
 
