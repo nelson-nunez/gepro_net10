@@ -1,6 +1,8 @@
+using FluentValidation;
 using GePro.API.Extensions;
 using GePro.API.Middleware;
 using GePro.API.Security;
+using GePro.API.Validators;
 using GePro.Business;
 using GePro.DataAccess;
 using Serilog;
@@ -11,7 +13,8 @@ builder.Host.UseSerilog((context, logger) => logger
     .ReadFrom.Configuration(context.Configuration)
     .WriteTo.Console());
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.Filters.Add<ValidationFilter>());
+builder.Services.AddValidatorsFromAssemblyContaining<SigninRequestValidator>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecurityTransformer>());
 
