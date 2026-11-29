@@ -31,7 +31,7 @@ GePro.Model/
   DTO/XxxDTO.cs
 GePro.DataAccess/
   DbModelContext.cs                (DbSet, claves/índices en OnModelCreating, seed si aplica)
-  Repositories/SpecificRepositories.cs   (IXxxRepository + XxxRepository, solo si hay consultas propias)
+  Repositories/XxxRepository.cs   (IXxxRepository + XxxRepository en un archivo, solo si hay consultas propias)
   IUnitOfWork.cs, UnitOfWork.cs    (propiedad del repositorio)
   Migrations/…                     (local; ver data-access.md)
 GePro.Business/
