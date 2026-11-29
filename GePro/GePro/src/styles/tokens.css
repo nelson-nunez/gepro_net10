@@ -1,0 +1,82 @@
+/*
+ * Tokens de color de GePro (spec 004). Único archivo donde se escriben colores.
+ * Los componentes solo usan estas variables: var(--bg-surface), var(--accent), etc.
+ */
+
+/* Modo claro: valor por defecto y modo forzado por el usuario. */
+:root,
+[data-theme="light"] {
+  --bg-app: #f2f3f4;
+  --bg-surface: #ffffff;
+  --bg-surface-raised: #f2f3f4;
+  --bg-sidebar: #2b2f33;
+  --text-primary: #2b2f33;
+  --text-secondary: #50565c;
+  --text-muted: #8a9197;
+  --text-on-sidebar: #f2f3f4;
+  --text-on-sidebar-muted: #c9cdd1;
+  --border-subtle: #c9cdd1;
+  --border-strong: #8a9197;
+  --accent: #ff6a2a;
+  --accent-hover: #ff8650;
+  --accent-pressed: #e85a1c;
+  --text-on-accent: #16181b;
+  --accent-text: #c2410c;
+  --focus-ring: #c2410c;
+  --status-success: #1e7f4f;
+  --status-warning: #8a5a00;
+  --status-error: #b42318;
+  --status-info: #1f5fa8;
+}
+
+/* Modo oscuro forzado por el usuario. */
+[data-theme="dark"] {
+  --bg-app: #16181b;
+  --bg-surface: #1f2327;
+  --bg-surface-raised: #2b2f33;
+  --bg-sidebar: #1f2327;
+  --text-primary: #e6e8ea;
+  --text-secondary: #a7adb3;
+  --text-muted: #8a9197;
+  --text-on-sidebar: #e6e8ea;
+  --text-on-sidebar-muted: #a7adb3;
+  --border-subtle: #2b2f33;
+  --border-strong: #6b7279;
+  --accent: #ff7a3d;
+  --accent-hover: #ff9361;
+  --accent-pressed: #ff6a2a;
+  --text-on-accent: #16181b;
+  --accent-text: #ff8a55;
+  --focus-ring: #ff8a55;
+  --status-success: #4cc38a;
+  --status-warning: #f5b83d;
+  --status-error: #f97066;
+  --status-info: #6aa7f0;
+}
+
+/* Modo oscuro del sistema, mientras el usuario no haya forzado el claro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-app: #16181b;
+    --bg-surface: #1f2327;
+    --bg-surface-raised: #2b2f33;
+    --bg-sidebar: #1f2327;
+    --text-primary: #e6e8ea;
+    --text-secondary: #a7adb3;
+    --text-muted: #8a9197;
+    --text-on-sidebar: #e6e8ea;
+    --text-on-sidebar-muted: #a7adb3;
+    --border-subtle: #2b2f33;
+    --border-strong: #6b7279;
+    --accent: #ff7a3d;
+    --accent-hover: #ff9361;
+    --accent-pressed: #ff6a2a;
+    --text-on-accent: #16181b;
+    --accent-text: #ff8a55;
+    --focus-ring: #ff8a55;
+    --status-success: #4cc38a;
+    --status-warning: #f5b83d;
+    --status-error: #f97066;
+    --status-info: #6aa7f0;
+  }
+}

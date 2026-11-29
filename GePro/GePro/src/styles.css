@@ -1,1 +1,2 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales. Los colores viven solo en tokens.css (spec 004). */
+@import './styles/tokens.css';
