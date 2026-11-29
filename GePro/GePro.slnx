@@ -28,6 +28,7 @@
   </Folder>
   <Folder Name="/Docs/specs/004-paleta-colores/">
     <File Path="Docs/specs/004-paleta-colores/spec.md" />
+    <File Path="Docs/specs/004-paleta-colores/tasks.md" />
   </Folder>
   <Folder Name="/Docs/specs/_template/">
     <File Path="Docs/specs/_template/spec.md" />
